@@ -1,4 +1,4 @@
-# IT Daily Tasks
+# Daily Tasks
 
 Flutter app for assigning and reporting IT department tasks across campuses.
 
