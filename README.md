@@ -1,21 +1,42 @@
 <div align="center">
 
-# Daily Tasks
+# IT Daily Task & Reporting System
 
-**Cross-platform Flutter & Firebase app for assigning, tracking, and reporting IT department daily tasks across campuses.**
+**Open-source Flutter & Firebase task management, campus IT helpdesk tracking, and daily reporting app with offline-first Cloud Firestore sync, Riverpod state management, analytics dashboards, and PDF/CSV exports.**
 
 <p>
-  <a href="#overview">Overview</a> •
-  <a href="#stack">Stack</a> •
+  <a href="actions/workflows/ci.yml"><img src="actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+</p>
+
+<p>
+  <a href="#-key-features">Features</a> •
+  <a href="#stack">Tech Stack</a> •
   <a href="#project-structure">Project Structure</a> •
   <a href="#setup--deployment">Setup &amp; Deployment</a> •
-  <a href="#testing-checklist">Testing Checklist</a> •
-  <a href="#contributing-security--license">Contributing &amp; License</a>
+  <a href="issues/new?template=bug_report.md">Report Bug</a> •
+  <a href="issues/new?template=feature_request.md">Request Feature</a>
 </p>
 
 </div>
 
 ---
+
+## ✨ Key Features
+
+- **Multi-Campus IT Task Assignment** — Assign, track, update, and close daily IT support and operations tasks across campuses with role-based access control.
+- **Offline-First Real-Time Sync** — Built on **Cloud Firestore** with offline persistence so field technicians can log updates even with spotty connectivity.
+- **Automated Daily Reporting & Exports** — Generate shareable **PDF** and **CSV** task reports for management reviews and audits.
+- **Interactive Analytics Dashboard** — Visualize team productivity, pending vs. completed tasks, and campus workload trends with `fl_chart`.
+- **Cross-Platform Deployment** — Ship a signed **Android APK** and deploy the **Flutter Web** app on **Firebase Hosting** from a single codebase.
+
+## 🔎 Search & Discovery Keywords
+
+<details>
+<summary><b>Click to expand project keywords & use cases</b></summary>
+
+`flutter task management app` · `firebase daily reporting app` · `it department task tracker` · `campus helpdesk flutter` · `riverpod firebase starter` · `cloud firestore offline persistence` · `flutter pdf csv export` · `flutter material 3 dashboard` · `fl_chart analytics dashboard` · `employee daily work report app` · `open source task assignment` · `flutter web firebase hosting` · `android it support ticketing` · `dart riverpod firestore crud`
+
+</details>
 
 ## Overview
 
