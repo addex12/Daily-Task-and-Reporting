@@ -1,4 +1,23 @@
+<div align="center">
+
 # Daily Tasks
+
+**Cross-platform Flutter & Firebase app for assigning, tracking, and reporting IT department daily tasks across campuses.**
+
+<p>
+  <a href="#overview">Overview</a> •
+  <a href="#stack">Stack</a> •
+  <a href="#project-structure">Project Structure</a> •
+  <a href="#setup--deployment">Setup &amp; Deployment</a> •
+  <a href="#testing-checklist">Testing Checklist</a> •
+  <a href="#contributing-security--license">Contributing &amp; License</a>
+</p>
+
+</div>
+
+---
+
+## Overview
 
 Flutter app for assigning and reporting IT department tasks across campuses.
 
@@ -12,7 +31,10 @@ Flutter app for assigning and reporting IT department tasks across campuses.
 - Firebase Storage (optional)
 - `fl_chart`, PDF, CSV and share plugins
 
-## Project structure
+## Project Structure
+
+<details>
+<summary><b>📁 View Project Structure</b></summary>
 
 ```text
 lib/
@@ -34,7 +56,14 @@ firestore.rules
 firebase.json
 ```
 
-## Firebase setup
+</details>
+
+## Setup & Deployment
+
+<details>
+<summary><b>🔥 Setup &amp; Firebase Configuration (including creating the first admin / seed_admin.js)</b></summary>
+
+### Firebase setup
 
 1. Create a Firebase project and keep it on the **Spark** plan.
 2. Add an Android app with package name `com.elegance`.
@@ -51,7 +80,7 @@ firebase.json
 
 Firestore offline persistence is enabled in [lib/main.dart](lib/main.dart).
 
-## Create the first admin
+### Create the first admin
 
 Use a Firebase service account only on a trusted admin machine. Never place it
 inside the app or commit it to source control.
@@ -69,7 +98,14 @@ The script creates Firebase Auth and `users/{uid}` with role `admin`.
 Additional users are created from the in-app dashboard using a secondary
 Firebase app, so the signed-in administrator is not changed.
 
-## Signed Android APK
+</details>
+
+<details>
+<summary><b>🚀 Build &amp; Deployment (Android APK &amp; Firebase Hosting)</b></summary>
+
+> See also the full [Deployment Guide](DEPLOYMENT_GUIDE.md).
+
+### Signed Android APK
 
 Create a keystore outside source control:
 
@@ -103,7 +139,7 @@ flutter build apk --release
 
 Output: `build/app/outputs/flutter-apk/app-release.apk`
 
-## Firebase Hosting / web
+### Firebase Hosting / web
 
 Build using Web app values from Firebase Console:
 
@@ -121,7 +157,12 @@ firebase deploy --only hosting
 
 The free Hosting URL is normally `https://<project-id>.web.app`.
 
-## Testing checklist
+</details>
+
+## Testing Checklist
+
+<details>
+<summary><b>✅ Testing Checklist</b></summary>
 
 - Seeded admin can sign in.
 - Technician and admin profiles load after login.
@@ -134,3 +175,12 @@ The free Hosting URL is normally `https://<project-id>.web.app`.
 - Offline task/report writes synchronize after reconnecting.
 - Light/dark/system themes work.
 - Signed APK installs and opens on a low-end Android device.
+
+</details>
+
+## Contributing, Security & License
+
+- [Contributing Guide](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security Policy](SECURITY.md)
+- [License](LICENSE)
