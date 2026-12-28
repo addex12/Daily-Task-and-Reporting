@@ -1,0 +1,271 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /system_settings/kpi_weights {
+      allow read: if request.auth != null;
+      allow create, update, delete: if request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "super_admin";
+    }
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function profile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function active() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && profile().active != false;
+    }
+
+    function admin() {
+      return active() && profile().role in ['admin', 'super_admin'];
+    }
+
+    function superAdmin() {
+      return active() && profile().role == 'super_admin';
+    }
+
+    match /users/{uid} {
+      allow read: if active() || (signedIn() && request.auth.uid == uid);
+      allow create: if admin();
+      allow update: if admin()
+        || (signedIn() && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'name',
+            'fullName',
+            'phone',
+            'department',
+            'jobTitle',
+            'title',
+            'employeeId',
+            'empId',
+            'skills',
+            'bio',
+            'campusId',
+            'campus',
+            'profilePictureUrl',
+            'fcmToken',
+            'notificationPreferences',
+            'lastLoginAt',
+            'updatedAt'
+          ]));
+      allow delete: if admin()
+        && uid != request.auth.uid
+        && (superAdmin() || resource.data.role != "super_admin");
+    }
+
+    match /tasks/{id} {
+      allow read: if active();
+      allow create: if active() && (
+        admin()
+        || (
+          request.resource.data.assignedTo == request.auth.uid
+          && request.resource.data.createdBy == request.auth.uid
+        )
+      );
+      allow update, delete: if admin()
+        || (active() && (
+          resource.data.assignedTo == request.auth.uid
+          || resource.data.createdBy == request.auth.uid
+        ));
+
+      match /comments/{commentId} {
+        allow read: if active();
+        allow create: if active()
+          && request.resource.data.userId == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 2000;
+        allow update: if false;
+        allow delete: if admin()
+          || (active() && resource.data.userId == request.auth.uid);
+      }
+    }
+
+    match /task_templates/{id} {
+      allow read: if active();
+      allow write: if admin();
+    }
+
+    match /reports/{id} {
+      allow read, create: if active();
+      allow update, delete: if admin()
+        || (active() && resource.data.userId == request.auth.uid);
+
+      match /messages/{mid} {
+        allow read, create: if active();
+        allow update, delete: if admin()
+          || resource.data.authorId == request.auth.uid;
+      }
+    }
+
+    match /projects/{id} {
+      allow read: if active();
+      allow create, update, delete: if admin();
+    }
+
+    match /audit_logs/{id} {
+      allow create: if active()
+        && request.resource.data.actorId == request.auth.uid;
+      allow read: if admin();
+      allow update, delete: if false;
+    }
+
+    match /notifications/{id} {
+      allow read, update: if active()
+        && (resource.data.userId == request.auth.uid || admin());
+      allow create: if active();
+      allow delete: if admin();
+    }
+
+    match /campuses/{id} {
+      allow read: if active();
+      allow write: if superAdmin();
+    }
+
+    match /departments/{id} {
+      allow read: if active();
+      allow write: if superAdmin();
+    }
+
+    match /job_titles/{id} {
+      allow read: if active();
+      allow write: if superAdmin();
+    }
+
+    match /task_types/{id} {
+      allow read: if active();
+      allow write: if superAdmin();
+    }
+
+    match /app_config/{docId} {
+      allow read: if true;
+      allow create, update, delete: if admin();
+    }
+
+    match /management_reports/{reportId} {
+      allow read: if admin();
+      allow create: if admin()
+        && request.resource.data.generatedBy == request.auth.uid;
+      allow update, delete: if admin();
+    }
+
+    // KPI MANAGEMENT CENTER RULES START
+    match /kpi_action_plans/{id} {
+      allow read: if admin()
+        || (active() && resource.data.userId == request.auth.uid);
+      allow create: if admin()
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if admin();
+      allow delete: if superAdmin();
+    }
+
+    // PHASE 3 PROTECTED KPI REVIEW WORKFLOW
+    match /kpi_reviews/{id} {
+      allow read: if admin()
+        || (active() && resource.data.userId == request.auth.uid);
+
+      allow create: if admin()
+        && request.resource.data.userId is string
+        && request.resource.data.status == "draft"
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.score is number
+        && request.resource.data.score >= 0
+        && request.resource.data.score <= 100;
+
+      allow update: if (
+        admin()
+        && resource.data.status in ["draft", "returned"]
+        && request.resource.data.status in ["draft", "submitted"]
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdBy == resource.data.createdBy
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          "approvedAt",
+          "approvedBy",
+          "acknowledgedAt",
+          "acknowledgedBy",
+          "approvedScore"
+        ])
+      )
+      || (
+        superAdmin()
+        && resource.data.status == "submitted"
+        && request.resource.data.status in ["approved", "returned"]
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.score == resource.data.score
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "status",
+          "approvedAt",
+          "approvedBy",
+          "approvedScore",
+          "returnedAt",
+          "returnedBy",
+          "returnReason",
+          "updatedAt",
+          "updatedBy"
+        ])
+        && (
+          (
+            request.resource.data.status == "approved"
+            && request.resource.data.approvedBy == request.auth.uid
+            && request.resource.data.approvedScore == resource.data.score
+            && request.resource.data.approvedAt == request.time
+          )
+          || (
+            request.resource.data.status == "returned"
+            && request.resource.data.returnedBy == request.auth.uid
+            && request.resource.data.returnedAt == request.time
+            && request.resource.data.returnReason is string
+            && request.resource.data.returnReason.size() > 0
+          )
+        )
+      )
+      || (
+        active()
+        && resource.data.userId == request.auth.uid
+        && resource.data.status == "approved"
+        && request.resource.data.status == "acknowledged"
+        && request.resource.data.acknowledgedBy == request.auth.uid
+        && request.resource.data.acknowledgedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "status",
+          "acknowledgedBy",
+          "acknowledgedAt"
+        ])
+      );
+
+      allow delete: if false;
+    }
+
+    match /kpi_adjustments/{id} {
+      allow read: if admin()
+        || (active() && resource.data.userId == request.auth.uid);
+      allow create, update, delete: if superAdmin();
+    }
+
+    match /kpi_configurations/{id} {
+      allow read: if active();
+      allow create, update, delete: if superAdmin();
+    }
+
+    match /kpi_snapshots/{id} {
+      allow read: if admin()
+        || (active() && resource.data.userId == request.auth.uid);
+      allow create, update: if admin();
+      allow delete: if superAdmin();
+    }
+
+    match /kpi_audit_logs/{id} {
+      allow read: if admin();
+      allow create: if admin()
+        && request.resource.data.actorId == request.auth.uid;
+      allow update, delete: if false;
+    }
+    // KPI MANAGEMENT CENTER RULES END
+  }
+}

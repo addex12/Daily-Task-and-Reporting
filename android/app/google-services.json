@@ -1,0 +1,105 @@
+{
+  "project_info": {
+    "project_number": "614378741226",
+    "project_id": "eleganceict",
+    "storage_bucket": "eleganceict.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:614378741226:android:4061ef1bbe88c2a590a693",
+        "android_client_info": {
+          "package_name": "com.elegance"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "614378741226-ah8dcti51dfjabnr6i9d2ffs006kn3qt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBo20Qx6hk9DXkLdLYv-WSjVsIxwQl4pxU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "614378741226-ah8dcti51dfjabnr6i9d2ffs006kn3qt.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:614378741226:android:1fdc2cfaa42ec8a990a693",
+        "android_client_info": {
+          "package_name": "com.elegance.edunovaerp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "614378741226-ah8dcti51dfjabnr6i9d2ffs006kn3qt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBo20Qx6hk9DXkLdLYv-WSjVsIxwQl4pxU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "614378741226-ah8dcti51dfjabnr6i9d2ffs006kn3qt.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:614378741226:android:dd6c2ae584ccab9e90a693",
+        "android_client_info": {
+          "package_name": "com.ethio.dating"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "614378741226-c24u55t9u3gv4lm8vt6ailjv37l4pct7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ethio.dating",
+            "certificate_hash": "eb966955e897d923b986362c5105df602dbb9c5a"
+          }
+        },
+        {
+          "client_id": "614378741226-ah8dcti51dfjabnr6i9d2ffs006kn3qt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBo20Qx6hk9DXkLdLYv-WSjVsIxwQl4pxU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "614378741226-ah8dcti51dfjabnr6i9d2ffs006kn3qt.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
