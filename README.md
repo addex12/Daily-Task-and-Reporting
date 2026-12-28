@@ -1,20 +1,23 @@
 <div align="center">
 
-# IT Daily Task & Reporting System
+# 📋 IT Daily Tasks ( `Flutter` )
 
-**Open-source Flutter & Firebase task management, campus IT helpdesk tracking, and daily reporting app with offline-first Cloud Firestore sync, Riverpod state management, analytics dashboards, and PDF/CSV exports.**
+---
+
+### **Offline-First Multi-Campus IT Task Management & Daily Reporting System**
+
+*Assign, track, and report daily IT department tasks across campuses with real-time sync, analytics dashboards, and PDF/CSV exports — built for Android & Web.*
+
+*በተለያዩ ካምፓሶች የሚሰጡ የአይቲ ዕለታዊ ተግባራትን እና ሪፖርቶችን ከኦፍላይን ድጋፍ ጋር በቀላሉ ይመዝግቡ፣ ይከታተሉ እና ሪፖርት ያድርጉ።*
+
+**[Overview](#overview)** • **[Key Features](#-key-features)** • **[Tech Stack](#stack)** • **[Project Structure](#project-structure)** • **[Setup & Deployment](#setup--deployment)** • **[Testing Checklist](#testing-checklist)** • **[Contributing](CONTRIBUTING.md)**
 
 <p>
-  <a href="actions/workflows/ci.yml"><img src="actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-</p>
-
-<p>
-  <a href="#-key-features">Features</a> •
-  <a href="#stack">Tech Stack</a> •
-  <a href="#project-structure">Project Structure</a> •
-  <a href="#setup--deployment">Setup &amp; Deployment</a> •
   <a href="issues/new?template=bug_report.md">Report Bug</a> •
-  <a href="issues/new?template=feature_request.md">Request Feature</a>
+  <a href="issues/new?template=feature_request.md">Request Feature</a> •
+  <a href="issues">Issues</a> •
+  <a href="CONTRIBUTING.md">Contributing</a> •
+  <a href="DEPLOYMENT_GUIDE.md">Deployment Guide</a>
 </p>
 
 </div>
